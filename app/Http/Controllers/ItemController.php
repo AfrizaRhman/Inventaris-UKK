@@ -50,7 +50,7 @@ class ItemController extends Controller
     public function export()
     {
         $items = Item::with('category')->get();
-        $filename = "items-" . date('Y-m-d') . ".xls";
+        $filename = "Data-Item-Inventaris" . date('Y-m-d') . ".xls";
         header("Content-Type: application/vnd.ms-excel");
         header("Content-Disposition: attachment; filename=\"$filename\"");
         echo "<table border='1'>

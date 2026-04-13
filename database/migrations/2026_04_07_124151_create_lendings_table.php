@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('keterangan')->nullable();
             $table->date('date');
             $table->boolean('returned')->default(false);
+            $table->dateTime('returned_at')->nullable();
             $table->string('edited_by');
             $table->timestamps();
         });

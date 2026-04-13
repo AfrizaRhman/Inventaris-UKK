@@ -81,7 +81,7 @@ class UserController extends Controller
     public function export()
     {
         $users = User::all();
-        $filename = "users-" . date('Y-m-d') . ".xls";
+        $filename = "Data-User-Inventaris" . date('Y-m-d') . ".xls";
         header("Content-Type: application/vnd.ms-excel");
         header("Content-Disposition: attachment; filename=\"$filename\"");
         echo "<table border='1'>

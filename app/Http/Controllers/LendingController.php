@@ -59,12 +59,13 @@ class LendingController extends Controller
             $item = Item::findOrFail($lending->item_id);
             $item->decrement('lending', $lending->total);
             $lending->update([
-                'returned' => true
+                'returned' => true,
+                'returned_at' => now(),
             ]);
         }
     });
 
-    return back()->with('success', 'Barang sudah dikembalikan');
+    return redirect()->back()->with('success', 'Barang sudah dikembalikan');
 }
 
     public function destroy($id)
@@ -82,10 +83,25 @@ class LendingController extends Controller
     public function export()
 {
     $lendings = Lending::with('item')->get();
-    $filename = "lending-" . date('Y-m-d') . ".xls";
+    $filename = "Data-Lending-Inventaris-" . date('Y-m-d') . ".xls";
+
     header("Content-Type: application/vnd.ms-excel");
     header("Content-Disposition: attachment; filename=\"$filename\"");
-    echo "<table border='1'>
+    header("Pragma: no-cache");
+    header("Expires: 0");
+
+    echo "
+    <html>
+    <head>
+        <meta charset='UTF-8'>
+    </head>
+    <body>
+
+    <h2 style='text-align:center; margin-bottom:20px;'>
+        DATA LENDING INVENTARIS
+    </h2>
+
+    <table border='1' cellpadding='5' cellspacing='0'>
         <thead>
             <tr>
                 <th>NO</th>
@@ -105,7 +121,9 @@ class LendingController extends Controller
         $date = $l->date
             ? \Carbon\Carbon::parse($l->date)->format('d-m-Y')
             : '-';
+
         $status = $l->returned ? 'Returned' : 'Not Returned';
+
         echo "<tr>
             <td>" . ($index + 1) . "</td>
             <td>" . ($l->item->name ?? '-') . "</td>
@@ -119,7 +137,13 @@ class LendingController extends Controller
         </tr>";
     }
 
-    echo "</tbody></table>";
+    echo "
+        </tbody>
+    </table>
+
+    </body>
+    </html>";
+
     exit;
 }
 }

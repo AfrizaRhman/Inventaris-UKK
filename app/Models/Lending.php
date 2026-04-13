@@ -20,4 +20,9 @@ class Lending extends Model
     {
         return $this->belongsTo(Item::class);
     }
+
+    protected $casts = [
+    'returned' => 'boolean',
+    'returned_at' => 'datetime',
+  ];
 }

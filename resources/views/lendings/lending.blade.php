@@ -57,9 +57,16 @@
 
                     <td>
                         @if($l->returned)
-                        <span class="badge bg-success">returned</span>
+                        <span class="badge bg-success">
+                            returned <br> <small>
+                {{ $l->created_at?->tz('Asia/Jakarta')->format('d-m-Y H:i') }}
+            </small>
+        </span>
                         @else
-                        <span class="badge bg-warning">not returned</span>
+                        <span class="badge bg-warning">not returned <br> <small>
+                {{ $l->returned_at?->tz('Asia/Jakarta')->format('d-m-Y H:i') }}
+            </small>
+        </span>
                         @endif
                     </td>
 
@@ -71,13 +78,13 @@
                             @csrf
                             <button class="btn btn-warning btn-sm">Returned</button>
                         </form>
-                        @endif
-                        
-                        <form method="POST" action="{{ route('lendings.destroy',$l->id) }}" class="d-inline">
+                        @else
+                        <form method="POST" action="{{ route('lendings.destroy',$l->id) }}" class="d-inline"  onsubmit="return confirm('Yakin hapus data ini?')">
                             @csrf
                             @method('DELETE')
                             <button class="btn btn-danger btn-sm">Delete</button>
                         </form>
+                        @endif
                     </td>
                 </tr>
                 @endforeach
